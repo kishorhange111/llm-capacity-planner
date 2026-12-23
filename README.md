@@ -1,6 +1,6 @@
 # llm-capacity-planner
 
-*"How many GPUs does this workload need under these latency SLOs, and which configuration is cheapest?"* A forward-deployed engineer gets this question before any serving stack exists. This repo answers it from first principles in three parts:
+*"How many GPUs does this workload need under these latency SLOs, and which configuration is cheapest?"* An AI engineer gets this question before any serving stack exists. This repo answers it from first principles in three parts:
 
 1. **Roofline cost model** (`model.py`): each engine iteration costs `max(compute, memory)` plus tensor-parallel all-reduces plus a fixed overhead.
    - Compute is 2·N FLOPs per token plus attention.
